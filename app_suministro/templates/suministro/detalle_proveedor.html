@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}{{ proveedor.nombre_empresa }} | Detalle{% endblock %}
+
+{% block contenido %}
+<article class="artist-detail">
+    <div class="artist-banner">
+        <div class="detail-placeholder">🏭</div>
+        <div class="artist-info">
+            <h1>{{ proveedor.nombre_empresa }}</h1>
+            <h3>Teléfono: {{ proveedor.telefono_empresa }}</h3>
+            <p>Correo: {{ proveedor.email_empresa }}</p>
+        </div>
+    </div>
+    
+    <div class="detail-actions">
+        <a href="{% url 'app_suministro:crear_producto' %}" class="btn btn-primary">
+            + Añadir Producto
+        </a>
+        <a href="{% url 'app_suministro:confirmar_borrado_proveedor' provedor_id=proveedor.id_proveedor %}" class="btn btn-danger">
+            Borrar Proveedor
+        </a>
+    </div>
+
+    <section class="songs-section">
+        <h2>Productos Suministrados ({{ productos|length }} productos)</h2>
+        {% if productos %}
+        <ul class="song-list">
+            {% for producto in productos %}
+            <li>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    {% if producto.imagen_producto %}
+                        <img src="{{ producto.imagen_producto.url }}" 
+                             alt="{{ producto.nombre }}" 
+                             style="width: 50px; height: 50px; border-radius: 4px; object-fit: cover;">
+                    {% else %}
+                        <div style="width: 50px; height: 50px; background: #e2e8f0; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">📦</div>
+                    {% endif %}
+                    
+                    <div style="flex-grow: 1;">
+                        <strong>{{ producto.nombre }}</strong> (Marca: {{ producto.marca }}) <br>
+                        <small>
+                            Precio Unitario: ${{ producto.precio_unitario }} | 
+                            Stock: {{ producto.stock }} | 
+                            Registro: {{ producto.fecha_creacion|date:"Y-m-d" }}
+                        </small>
+                    </div>
+                </div>
+                <p style="margin-top: 10px; font-size: 0.9em; color: #555;">
+                    **Descripción:** {{ producto.descripcion|truncatechars:100 }}
+                </p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este proveedor no tiene productos registrados.</p>
+        {% endif %}
+    </section>
+    
+    <div class="detail-actions" style="margin-top: 20px; justify-content: flex-start;">
+        <a href="{% url 'app_suministro:listar_proveedores' %}" class="btn btn-secondary">
+            ← Volver al Listado
+        </a>
+    </div>
+</article>
+{% endblock %}

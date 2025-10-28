@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block titulo %} Eliminar Proveedor | Deportiva{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar al proveedor "{{ proveedor.nombre_empresa }}"?</h2>
+<p>Esta acción es **irreversible** y eliminará todos los productos asociados.</p>
+
+<form method="post" action="{% url 'app_suministro:borrar_proveedor' provedor_id=proveedor.id_proveedor %}">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, BORRAR</button>
+        <a href="{% url 'app_suministro:detalle_proveedor' provedor_id=proveedor.id_proveedor %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

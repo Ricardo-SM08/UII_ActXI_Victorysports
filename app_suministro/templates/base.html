@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %} Tienda Deportiva | Suministros{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}"> 
+</head>
+<body>
+    <div class="wrapper">
+        <header class="main-header">
+            <h1><a href="{% url 'app_suministro:listar_proveedores' %}">VictorySports Suministros</a></h1>
+            <nav class="main-nav">
+                <a href="{% url 'app_suministro:listar_proveedores' %}">Proveedores</a>
+                <a href="{% url 'app_suministro:crear_producto' %}">+ Producto</a>
+                <a href="{% url 'app_suministro:crear_proveedor' %}">+ Proveedor</a>
+            </nav>
+        </header>
+        <main class="main-content">
+            {% block contenido %}{% endblock %}
+        </main>
+        <footer class="main-footer">
+            <p>© 2025 VictorySports Suministros - Ricardo Motnañez</p>
+        </footer>
+    </div>
+</body>
+</html>
